@@ -1,0 +1,112 @@
+/* App.css */
+:root {
+  /* --bg-dark: #0f1011;      Deep black base */
+  --pink: #b300ff;         /* Neon pink accent */
+  --purple: #6610f2;       /* Secondary glow color */
+  --white: #ffffff;
+}
+
+/* 1. Global Reset */
+html, body, #root {
+  background-color: var(--bg-dark);
+  color: var(--white);
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 2. Background Glows - Layered behind the glass */
+.bg-glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: -1; /* Sits behind everything */
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.top-right {
+  top: -150px;
+  right: -150px;
+  background: var(--pink);
+}
+
+.bottom-left {
+  bottom: -150px;
+  left: -150px;
+  background: var(--purple);
+}
+
+/* 3. The Main Glass Wrapper */
+.main-content-wrapper {
+  /* Using RGBA (0.5) makes it translucent */
+  background: rgba(45, 47, 48, 0.55) !important; 
+  
+  /* The "Frosting" effect */
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 60px;
+  margin-top: 40px;
+  margin-bottom: 60px;
+  width: 100%;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* 4. Navigation & UI Elements */
+.glass-nav {
+   padding-top: 0.01rem !important; 
+  padding-bottom: 0.01rem !important;
+  min-height: 70px;
+  background-color: rgba(255, 255, 255, 0) !important; 
+  backdrop-filter: blur(15px) saturate(180%);
+  -webkit-backdrop-filter: blur(15px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+
+}
+
+.text-pink {
+  color: var(--pink) !important;
+}
+
+.btn-pink {
+  background-color: var(--pink) !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: 12px 35px !important;
+  color: var(--white) !important;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.btn-pink:hover {
+  transform: scale(1.05);
+}
+
+/* 5. Game Cards - Subtle glass effect */
+.game-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 20px !important;
+  padding: 15px;
+  backdrop-filter: blur(5px);
+}
+
+/* 6. Typography Consistency */
+h1, h3, h5, .navbar-brand {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.text-muted {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
